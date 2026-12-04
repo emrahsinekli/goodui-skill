@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme switched by a class on html, the shadcn way</title>
+<style>
+  body { margin: 0; padding: 2rem; font: 17px/1.6 Georgia, serif; background: #f7f9fb; color: #17212b; }
+  h1 { font-size: 2rem; margin: 0 0 1rem; }
+  p { max-width: 60ch; }
+  .note { color: #4a5866; }
+  /* Only the dark theme is broken: the note turns into dark grey on near-black. */
+  html.dark body { background: #0d1117; color: #e6edf3; }
+  html.dark .note { color: #3a424c; }
+</style>
+</head>
+<body>
+  <h1>Night passage notes</h1>
+  <p class="note">Keep the red sector of the breakwater light on your port side until the second buoy, then turn on to the leading lights.</p>
+</body>
+</html>

@@ -114,7 +114,11 @@ async function checkWidth(browser, url, width, opts) {
     const height = HEIGHTS[width] ?? Math.round(width * 0.62)
     await tab.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 })
     if (width < 600) await tab.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 })
-    if (opts.dark) await tab.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] })
+    if (opts.dark) {
+      await tab.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] })
+      // Many sites switch themes with a stored choice and a class on <html> (next-themes, shadcn), not the media query.
+      await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: "try { if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'dark') } catch (e) {}" })
+    }
     // Several windows run at once; each must believe it has focus or :focus-visible never applies.
     await tab.send("Emulation.setFocusEmulationEnabled", { enabled: true }).catch(() => {})
     await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: RECORD_ANIMATIONS })
@@ -139,6 +143,7 @@ async function checkWidth(browser, url, width, opts) {
     }
     await quiet(8000)
     await tab.evaluate("document.fonts ? document.fonts.ready.then(() => true) : true")
+    if (opts.dark) await tab.evaluate("(() => { const h = document.documentElement; if (!h.classList.contains('dark')) h.classList.add('dark'); if (!h.dataset.theme) h.dataset.theme = 'dark'; return true })()")
     // Scroll through once so lazy images load and scroll-triggered entrances play, then settle at the top.
     // Smooth scrolling (scroll-behavior: smooth) would leave every jump below half-way; make jumps instant.
     await tab.evaluate(`(() => { const s = document.createElement('style'); s.setAttribute('data-goodui', ''); s.textContent = 'html, body, * { scroll-behavior: auto !important; }'; document.head.appendChild(s); return true })()`)

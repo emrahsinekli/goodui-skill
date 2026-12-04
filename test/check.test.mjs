@@ -30,14 +30,17 @@ const cases = [
   { file: "clean.html", must: [], never: Object.keys(RULES) },
   // The last control the Tab walk reaches has a ring that fades in: still a visible focus.
   { file: "focus-last.html", must: [], never: ["focus-invisible"] },
+  // A theme switched by a class on <html>: only --dark sees the broken contrast.
+  { file: "dark-class.html", must: [], never: ["contrast"] },
+  { file: "dark-class.html", opts: { dark: true }, name: "dark-class-dark", must: ["contrast"], never: [] },
 ]
 
 const t0 = Date.now()
 for (const c of cases) {
   const t = Date.now()
-  const r = await check(fx(c.file), { out, name: c.file.replace(".html", "") })
+  const r = await check(fx(c.file), { out, name: c.name || c.file.replace(".html", ""), ...(c.opts || {}) })
   const got = new Set(r.findings.map((f) => f.rule))
-  console.log(`${c.file}: ${[...got].join(", ") || "(clean)"}  [${((Date.now() - t) / 1000).toFixed(1)}s]`)
+  console.log(`${c.name || c.file}:${[...got].join(", ") || "(clean)"}  [${((Date.now() - t) / 1000).toFixed(1)}s]`)
   for (const m of c.must) ok(got.has(m), `${c.file} should report ${m}`)
   for (const n of c.never) ok(!got.has(n), `${c.file} should not report ${n}: ${JSON.stringify(r.findings.find((f) => f.rule === n)?.examples?.slice(0, 2))}`)
   ok(r.shots.length >= 3, `${c.file} should save screenshots`)

@@ -28,7 +28,7 @@ const HELP = `goodui — eyes and parts for a coding agent that builds UI
   check <url|file|folder>   render at 390/768/1440px in your Chrome/Edge, save screenshots, report
                             what hurts readers (contrast, overflow, tiny text, tap targets, focus,
                             names, broken images, errors) and the tells of generated UI
-      --widths 390,1440     choose widths        --dark       prefers-color-scheme: dark
+      --widths 390,1440     choose widths        --dark       dark theme (media query, .dark class, theme=dark)
       --out .goodui         where shots go       --fold-only  first screen only, no slices
       --json                machine-readable     exit code 2 when something must be fixed
   lint [path]               scan source files for the same tells, with file:line
