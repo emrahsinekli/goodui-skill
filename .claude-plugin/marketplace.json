@@ -1,12 +1,12 @@
 {
   "name": "goodui",
-  "description": "goodui skill: UI that looks decided, checked in a real browser.",
   "owner": { "name": "goodui", "url": "https://goodui.dev" },
+  "metadata": { "description": "goodui skill: UI that looks decided, checked in a real browser." },
   "plugins": [
     {
       "name": "goodui",
       "source": "./",
-      "description": "Direction from the subject, tested components instead of hand-rolled ones, and a real-browser check (screenshots at 3 widths, contrast, overflow, tap targets, focus, fonts, 20 tells of AI-made UI) that the agent runs and fixes until clean."
+      "description": "Direction from the subject, tested components instead of hand-rolled ones, and a real-browser check (screenshots at 3 widths, contrast, overflow, tap targets, focus, fonts, 22 tells of AI-made UI) that the agent runs and fixes until clean."
     }
   ]
 }
