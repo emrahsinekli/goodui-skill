@@ -276,6 +276,8 @@ export function audit(opts) {
       const text = (el.innerText || "").trim()
       if (text.length < 180) continue
       const s = cs(el)
+      // Clamped on purpose (line-clamp, or a box that hides the rest): the hidden text is not on any line.
+      if ((s.webkitLineClamp && s.webkitLineClamp !== "none") || (s.overflowY !== "visible" && el.scrollHeight > el.clientHeight + 2)) continue
       const lh = s.lineHeight === "normal" ? px(s.fontSize) * 1.2 : px(s.lineHeight)
       const r = el.getBoundingClientRect()
       const lines = Math.max(1, Math.round((r.height - px(s.paddingTop) - px(s.paddingBottom)) / lh))

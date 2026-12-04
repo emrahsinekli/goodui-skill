@@ -28,6 +28,8 @@ const cases = [
   { file: "slop-cream.html", must: ["cream-serif", "centered-paragraph", "cut-off", "tap-target", "no-role", "eyebrow"], never: ["overflow-x"] },
   { file: "slop-dark.html", must: ["dark-neon", "caps-labels", "default-font", "tiny-text", "unverified-claim"], never: ["contrast", "overflow-x"] },
   { file: "clean.html", must: [], never: Object.keys(RULES) },
+  // The last control the Tab walk reaches has a ring that fades in: still a visible focus.
+  { file: "focus-last.html", must: [], never: ["focus-invisible"] },
 ]
 
 const t0 = Date.now()

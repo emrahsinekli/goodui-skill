@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus ring that fades in, on the last control the Tab walk reaches</title>
+<style>
+  body { margin: 0; padding: 2rem; font: 17px/1.5 Georgia, serif; color: #17212b; background: #f7f9fb; }
+  h1 { font-size: 2rem; margin: 0 0 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 40rem; }
+  button { font: inherit; min-height: 44px; padding: .5rem .9rem; border: 1px solid #b9c6d2; border-radius: 6px; background: #fff; color: #17212b; }
+  button:focus-visible { outline: 2px solid #0b6e69; outline-offset: 2px; }
+  button.soft { transition: box-shadow .3s ease-out; }
+  button.soft:focus-visible { outline: none; box-shadow: 0 0 0 3px #0b6e69; }
+</style>
+</head>
+<body>
+  <h1>Harbour office forms</h1>
+  <div class="row">
+    <button type="button">Berth</button><button type="button">Fuel</button><button type="button">Water</button>
+    <button type="button">Power</button><button type="button">Crane</button><button type="button">Slipway</button>
+    <button type="button">Storage</button><button type="button">Pilot</button><button type="button">Tug</button>
+    <button type="button">Customs</button><button type="button">Waste</button><button type="button">Laundry</button>
+    <button type="button">Showers</button><button type="button">Parking</button><button type="button">Mail</button>
+    <button type="button" class="soft">Weather</button>
+  </div>
+</body>
+</html>

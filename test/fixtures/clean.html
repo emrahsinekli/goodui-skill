@@ -19,6 +19,9 @@
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { text-align: start; padding: .6rem .5rem; border-bottom: 1px solid #d5dde5; font-size: 1rem; }
   .wrap { overflow-x: auto; }
+  .clamp { max-width: 20rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  button.soft { transition: box-shadow .3s ease-out; }
+  button.soft:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--tide); }
   button { font: inherit; padding: .6rem 1rem; min-height: 44px; border: 1px solid #b9c6d2; background: #fff; border-radius: 6px; color: var(--ink); }
 </style>
 </head>
@@ -44,6 +47,8 @@
     <h2>Before you sail</h2>
     <p>The bar at the harbour mouth has 1.2 metres less water than the channel. Cross it within two hours of high water, and check the swell forecast first: a westerly swell over 2 metres breaks on the bar at low water.</p>
     <button type="button">Print this week</button>
+    <button type="button" class="soft">Save as PDF</button>
+    <p class="clamp">Spring tides arrive two days after the new and the full moon and run about half a metre higher than neaps; on those mornings the visitors' pontoon floods at its landward end, so tie up on the outer arm and carry boots for the walk ashore.</p>
   </main>
 </body>
 </html>

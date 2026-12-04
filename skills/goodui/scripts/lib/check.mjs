@@ -205,8 +205,13 @@ async function focusCheck(tab) {
     await sleep(120)
     await tab.evaluate(snap)
   }
+  // Transitions off while reading the resting look: right after blur() a transitioned ring still shows its focused
+  // value, which made the last control of the Tab walk look as if focus changed nothing.
   const res = await tab.evaluate(`(() => {
     const out = []; const done = new Set();
+    const still = document.createElement('style');
+    still.textContent = '*, *::before, *::after { transition: none !important; }';
+    document.head.appendChild(still);
     for (const { el, look } of window.__gooduiFocus) {
       if (done.has(el)) continue; done.add(el);
       el.blur(); const s = getComputedStyle(el);
@@ -214,6 +219,7 @@ async function focusCheck(tab) {
       const r = el.getBoundingClientRect();
       if (rest === look && r.width > 0) out.push({ tag: el.tagName.toLowerCase(), text: (el.innerText || el.getAttribute('aria-label') || el.getAttribute('placeholder') || '').trim().replace(/\\s+/g, ' ').slice(0, 50), id: el.id || '', cls: (el.getAttribute('class') || '').slice(0, 80) });
     }
+    still.remove();
     return { tested: done.size, invisible: out };
   })()`)
   if (!res.invisible.length) return []
