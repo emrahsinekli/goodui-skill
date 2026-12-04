@@ -1,0 +1,13 @@
+{
+  "name": "goodui-skill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "goodui skill for coding agents: direction, tested components, and a real-browser UI check.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node test/check.test.mjs && node test/lint.test.mjs && node test/find.test.mjs",
+    "catalog": "node tools/build-catalog.mjs"
+  }
+}

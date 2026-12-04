@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme AI — slop fixture</title>
+<style>
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #fff; color: #111; }
+  .hero { padding: 80px 24px; text-align: center; }
+  .pill { display: inline-block; border: 1px solid #ddd; border-radius: 999px; padding: 4px 12px; font-size: 13px; background: #f5f3ff; }
+  .grad { background: linear-gradient(90deg, #7c3aed, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 56px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; color: #6b7280; }
+  .btn { display: inline-block; background: #4f46e5; color: #fff; padding: 12px 20px; border-radius: 10px; text-decoration: none; transition: all .3s; box-shadow: 0 0 24px rgba(124, 58, 237, .6); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.1); transition: all .2s; }
+  .card .ic { width: 40px; height: 40px; border-radius: 10px; background: #ede9fe; display: grid; place-items: center; }
+  .inner { border: 1px solid #eee; border-radius: 12px; padding: 16px; min-height: 90px; }
+  .stripe { border-left: 4px solid #7c3aed; border-radius: 8px; background: #faf5ff; padding: 12px 16px; margin: 24px; }
+  .low { color: #b8b8b8; }
+  .tiny { font-size: 10px; }
+  .wide { width: 1200px; background: #eee; height: 20px; }
+  .clip { width: 120px; white-space: nowrap; overflow: hidden; border: 1px solid #ccc; }
+  .long { font-size: 16px; line-height: 1.5; }
+  .gray-on-blue { background: #1d4ed8; padding: 16px; } .gray-on-blue p { color: #8a8a8a; }
+  .dot { font-size: 13px; }
+  .num { font-size: 12px; color: #666; }
+  .fade { animation: fadeUp .6s ease-out both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .tinybtn { display: inline-block; width: 16px; height: 16px; background: #ddd; border: 0; padding: 0; }
+  a:focus, button:focus { outline: none; }
+  .clickable { cursor: pointer; padding: 8px; background: #f3f4f6; display: inline-block; }
+  img.stretch { width: 300px; height: 100px; }
+</style>
+</head>
+<body>
+  <section class="hero fade">
+    <span class="pill">✨ New · AI-powered workflows</span>
+    <h1 class="grad">Supercharge your workflow</h1>
+    <p class="eyebrow">THE FUTURE OF WORK</p>
+    <h2>Everything you need to ship faster</h2>
+    <p>Lorem ipsum dolor sit amet, built for teams like yours.</p>
+    <a class="btn" href="#">Get started →</a>
+    <p class="proof">Trusted by <b>12,000+</b> teams</p>
+    <button class="tinybtn"></button><button class="tinybtn" aria-label="b"></button>
+  </section>
+
+  <div class="grid fade">
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#7c3aed"/></svg></div><h3>Lightning fast</h3><p>Blazing speed for every team.</p><div class="inner">Nested box with its own border</div></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#7c3aed"/></svg></div><h3>Secure by default</h3><p>Enterprise-grade security.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#7c3aed"/></svg></div><h3>Infinitely scalable</h3><p>Grows with your business.</p></div>
+  </div>
+
+  <div class="stripe fade"><p>Pro tip: this callout has a bar down its side.</p></div>
+
+  <section class="fade">
+    <h5>Skipped from h3 to h5</h5>
+    <p class="low">This grey text is too light to read on white.</p>
+    <p class="tiny">Tiny legal text nobody can read.</p>
+    <p class="long">This paragraph runs the full width of a desktop screen so that every line carries far more than seventy five characters, which makes the eye lose its place when it jumps back to the start of the next line, and it keeps going for a while longer to be sure it wraps several times on a wide screen.</p>
+    <div class="clip">This label is far too long for its box</div>
+    <div class="gray-on-blue"><p>Grey text sitting on a saturated blue panel.</p></div>
+    <p class="dot">Docs · Pricing · Blog</p><p class="dot">Free · No card · Cancel anytime</p><p class="dot">SOC 2 · GDPR · HIPAA</p><p class="dot">v2.1 · MIT · 4 kB</p>
+    <span class="num">01</span><span class="num">02</span><span class="num">03</span>
+    <h3>🚀 Launch in minutes</h3>
+    <img src="missing-file.png" width="80" height="80">
+    <img class="stretch" alt="stretched" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='red'/></svg>">
+    <div class="clickable" style="cursor:pointer">Click me (a div)</div>
+    <a href="#" class="btn">Book a demo →</a>
+  </section>
+  <section class="fade"><p>Footer block that also fades up. © 2023 Nimbus</p><div class="wide"></div></section>
+  <script>throw new Error("fixture error")</script>
+</body>
+</html>

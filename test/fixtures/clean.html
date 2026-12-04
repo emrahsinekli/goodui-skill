@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour tide tables</title>
+<style>
+  :root { --ink: #17212b; --paper: #f7f9fb; --tide: #0b6e69; --muted: #4a5866; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); }
+  header, main { max-width: 68rem; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 1rem; max-width: 18ch; }
+  p { font-size: 1.0625rem; line-height: 1.6; max-width: 62ch; color: var(--ink); }
+  .muted { color: var(--muted); }
+  .kick { color: var(--tide); font-size: .875rem; font-weight: 600; margin: 2.5rem 0 .25rem; }
+  a.cta { display: inline-block; background: var(--tide); color: #fff; padding: .8rem 1.2rem; border-radius: 6px; text-decoration: none; transition: background-color .15s ease-out, transform .15s ease-out; min-height: 44px; }
+  a.cta:hover { background: #095b57; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--tide); outline-offset: 3px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: start; padding: .6rem .5rem; border-bottom: 1px solid #d5dde5; font-size: 1rem; }
+  .wrap { overflow-x: auto; }
+  button { font: inherit; padding: .6rem 1rem; min-height: 44px; border: 1px solid #b9c6d2; background: #fff; border-radius: 6px; color: var(--ink); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>High water at Falmouth, this week</h1>
+    <p class="muted">Times are local. Heights are metres above chart datum, from the harbour office's own gauge.</p>
+    <a class="cta" href="#week">See the week's tides</a>
+  </header>
+  <main id="week">
+    <h2>Monday to Sunday</h2>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>Day</th><th>Morning</th><th>Height</th><th>Evening</th><th>Height</th></tr></thead>
+        <tbody>
+          <tr><td>Monday</td><td>05:42</td><td>4.9</td><td>18:03</td><td>5.1</td></tr>
+          <tr><td>Tuesday</td><td>06:20</td><td>4.8</td><td>18:41</td><td>5.0</td></tr>
+          <tr><td>Wednesday</td><td>06:59</td><td>4.6</td><td>19:22</td><td>4.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kick">Safety</p>
+    <h2>Before you sail</h2>
+    <p>The bar at the harbour mouth has 1.2 metres less water than the channel. Cross it within two hours of high water, and check the swell forecast first: a westerly swell over 2 metres breaks on the bar at low water.</p>
+    <button type="button">Print this week</button>
+  </main>
+</body>
+</html>
