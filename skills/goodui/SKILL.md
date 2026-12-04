@@ -80,4 +80,5 @@ node <skill>/scripts/goodui.mjs find <need>                          tested comp
 - `check` needs the page reachable: a running dev server URL, a deployed URL, or a built `.html` file. Screenshots and `<name>-report.json` go to `.goodui/` (add it to `.gitignore`).
 - No browser found: install Chrome or Edge, or set `GOODUI_CHROME` to a Chromium executable.
 - A finding inside a scaled-down product mockup, `inert` or `aria-hidden` region is skipped on purpose: it is a picture of UI, not UI.
+- A page that quotes a tell on purpose (a style guide showing "Trusted by 2,400+" as a bad example) can mark that element `data-goodui-ignore="unverified-claim"` (rule ids separated by spaces; empty means every rule). Use it only for quotations, never to hide a real finding, and list every use in the report.
 - Reviewing without building ("review this page", "why does this look generic"): run `check`, read [references/review.md](references/review.md), and answer with the findings ranked by what hurts the reader most, each with the fix.

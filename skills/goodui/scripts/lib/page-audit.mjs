@@ -39,6 +39,13 @@ export function audit(opts) {
     return parts.join(" > ")
   }
   function add(rule, el, extra = {}) {
+    // data-goodui-ignore="rule-a rule-b" (or empty for every rule) on an element that quotes a tell on purpose:
+    // a style guide showing "Trusted by 2,400+" as a bad example is not making that claim.
+    const ig = el && el.closest ? el.closest("[data-goodui-ignore]") : null
+    if (ig) {
+      const v = (ig.getAttribute("data-goodui-ignore") || "").trim()
+      if (!v || v.split(/[\s,]+/).includes(rule)) return
+    }
     const g = (groups[rule] ??= { rule, count: 0, examples: [] })
     g.count++
     if (g.examples.length < MAX_EXAMPLES) {
@@ -444,11 +451,19 @@ export function audit(opts) {
       prev = l
     }
   }
-  {
-    const text = document.body ? document.body.innerText : ""
+  if (document.body) {
     // "TODO:" only in capitals with a colon: "Todo" is a real status in task apps.
-    const m = text.match(/lorem ipsum|dolor sit amet|john doe|jane doe|acme (inc|corp)|your (company|logo|name) here|\[(placeholder|insert)[^\]]*\]|example@example\.com/i) || text.match(/\bTODO:/)
-    if (m) add("placeholder-copy", null, { text: m[0] })
+    const PLACEHOLDER = /lorem ipsum|dolor sit amet|john doe|jane doe|acme (inc|corp)|your (company|logo|name) here|\[(placeholder|insert)[^\]]*\]|example@example\.com/i
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const v = n.nodeValue || ""
+      const m = v.match(PLACEHOLDER) || v.match(/\bTODO:/)
+      const el = n.parentElement
+      if (!m || !el || el.closest("script, style, template, noscript") || !shown(el)) continue
+      const before = groups["placeholder-copy"]?.count || 0
+      add("placeholder-copy", el, { text: m[0] })
+      if ((groups["placeholder-copy"]?.count || 0) > before) break
+    }
   }
 
   // ---------- taste: the tells of a page nobody decided on ----------
@@ -663,7 +678,7 @@ export function audit(opts) {
         const y = Number(m[1])
         if (y >= 1990 && y < now) {
           add("stale-year", el, { year: y, now })
-          break
+          if (groups["stale-year"]) break
         }
       }
     }

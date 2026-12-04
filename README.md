@@ -31,7 +31,7 @@ Earlier versions of the skill passed their own check and still leaked things: on
 - 22 tells of generated UI: the font that actually drew the text (read from the browser, not guessed from CSS) when it is Inter, Roboto, Arial, system-ui, Poppins, Geist, DM Sans and friends; gradient text; purple and indigo defaults; coloured glows; eyebrow labels (tracked caps, or a small accent label over every section heading) and "New ·" pills above headings; tracked caps everywhere; rows of identical icon cards; cards in cards; side stripes; emoji icons; arrows glued to buttons; 01/02/03 section numbers; "A · B · C" meta lines; the same fade-up entrance on every section; `transition: all`; the cream-and-serif and black-and-acid "tasteful" defaults; grey text on colour; long centred paragraphs; a copyright year from the past (the model's training year); and promises nobody gave the agent ("Trusted by 2,400+", "4.9/5", "14-day free trial, no card required");
 - screenshots of the first screen and the whole page in slices, so the agent can look at composition and hierarchy, which no rule can judge.
 
-Product mockups drawn scaled-down, `inert` and `aria-hidden` regions are skipped: they are pictures of UI, not UI.
+Product mockups drawn scaled-down, `inert` and `aria-hidden` regions are skipped: they are pictures of UI, not UI. Text that quotes a tell on purpose (docs, style guides) can be marked `data-goodui-ignore="rule-id"`.
 
 **Taste it can act on.** A short SKILL.md with a five-line direction (subject, reader, job, the one memorable thing, what to refuse), a floor of measurable rules (type, colour, space, controls, motion, words), and references for type, colour, motion, copy and review. Every rule names a number or a check.
 
