@@ -1,8 +1,10 @@
 {
   "name": "goodui",
-  "description": "Direction from the subject, tested components instead of hand-rolled ones, and a real-browser check (screenshots at 3 widths, contrast, overflow, tap targets, focus, fonts, 20 tells of AI-made UI) that the agent runs and fixes until clean.",
+  "version": "0.1.0",
+  "description": "Direction from the subject, tested components instead of hand-rolled ones, and a real-browser check (screenshots at 3 widths, contrast, overflow, tap targets, focus, fonts, 22 tells of AI-made UI) that the agent runs and fixes until clean.",
   "author": { "name": "goodui", "url": "https://goodui.dev" },
-  "homepage": "https://goodui.dev",
+  "homepage": "https://goodui.dev/skill",
+  "repository": "https://github.com/emrahsinekli/goodui-skill",
   "license": "MIT",
   "keywords": ["design", "ui", "frontend", "accessibility", "ai-slop", "screenshots", "react", "tailwind", "shadcn"]
 }
